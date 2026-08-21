@@ -11,23 +11,46 @@
 
 <body>
   <main class="container">
-    <h1>Welcome to Tauri + Vanilla</h1>
-
-    <div class="row">
-      <a href="https://vitejs.dev" target="_blank">
-        <img src="/src/assets/javascript.svg" class="logo vanilla" alt="JavaScript logo" />
-      </a>
-      <a href="https://tauri.app" target="_blank">
-        <img src="/src-tauri/icons/icon.png" class="logo tauri" alt="Tauri logo" />
-      </a>
-    </div>
-    <p>Click on the Tauri logo to learn more about the framework</p>
 
     <form class="row" id="greet-form">
-      <input id="greet-input" placeholder="Enter a name..." />
+      <input id="doctor-name" placeholder="Enter doctor name..." />
+      <select id="doctor-shift">
+        <option value="Morning">Morning</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+      </select>
+      <select id="doctor-gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      <select id="doctor-can-cover">
+        <option value="Morning">Morning</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+      </select>
       <button type="submit">Greet</button>
     </form>
     <p id="greet-msg"></p>
+
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Shift</th>
+          <th>Gender</th>
+          <th>Can Cover</th>
+        </tr>
+      </thead>
+      <tbody id="doctor-table-body">
+        <!-- Doctor rows will be added here -->
+         <tr>
+          <td id="doctor-name-cell"></td>
+          <td id="doctor-shift-cell"></td>
+          <td id="doctor-gender-cell"></td>
+          <td id="doctor-can-cover-cell"></td>
+         </tr>
+      </tbody>
   </main>
 </body>
 
