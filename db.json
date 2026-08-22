@@ -1,4 +1,14 @@
 {
-  "next_id": 1,
-  "doctors": []
+  "next_id": 2,
+  "doctors": [
+    {
+      "id": 1,
+      "name": "ahmed",
+      "shift": "Morning",
+      "gender": "Male",
+      "can_cover": [
+        "After"
+      ]
+    }
+  ]
 }
