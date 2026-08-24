@@ -1,5 +1,5 @@
 {
-  "next_id": 2,
+  "next_id": 3,
   "doctors": [
     {
       "id": 1,
@@ -8,6 +8,15 @@
       "gender": "Male",
       "can_cover": [
         "After"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "asdfsfda",
+      "shift": "Morning",
+      "gender": "Male",
+      "can_cover": [
+        "Morning"
       ]
     }
   ]

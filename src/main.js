@@ -3,24 +3,20 @@ const { invoke } = window.__TAURI__.core;
 let greetInputEl;
 let greetMsgEl;
 
-const getDoctorData = async () => {
+const getDoctorData = () => {
   return {
     name: document.querySelector("#doctor-name").value,
     shift: document.querySelector("#doctor-shift").value,
     gender: document.querySelector("#doctor-gender").value,
-    can_cover: document.querySelector("#doctor-can-cover").value
+    canCover: document.querySelector("#doctor-can-cover").value
   }
 }
 
 async function add_doctor() {
   // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
   greetMsgEl.textContent = await invoke("add_new_doctor", {
-    ...await getDoctorData()
-  }).then((message) => {
-    console.log(message);
-    return message;
+    ...getDoctorData()
   }).catch((error) => {
-    console.error(error);
     return  "Error adding doctor: " + error;
   });
 }
@@ -36,34 +32,56 @@ async function get_doctors() {
   });
 }
 
-const doctors = await invoke("get_all_doctors").then((doctors) => {
-  console.log(doctors);
-  return doctors;
-}).catch((error) => {
-  console.error(error);
-  return [];
-});
-
-if (doctors.length > 0) {
+const renderDoctorTable = (doctors) => {
   const doctorListEl = document.querySelector("#doctor-table-body");
+  const doctorsNamesEl = document.querySelector("#doctors_names");
+  doctorListEl.replaceChildren();
+  doctorsNamesEl.replaceChildren();
+
+  doctors.forEach((doctor) => {
+    const doctorNameEl = document.createElement("p");
+    doctorNameEl.textContent = doctor.name;
+    doctorsNamesEl.appendChild(doctorNameEl);
+  });
+
+  if (doctors.length === 0) {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td colspan="5">No doctors found</td>
+    `;
+    doctorListEl.appendChild(row);
+    return;
+  }
   doctors.forEach((doctor) => {
     const row = document.createElement("tr");
+
     row.innerHTML = `
       <td>${doctor.name}</td>
       <td>${doctor.shift}</td>
       <td>${doctor.gender}</td>
       <td>${doctor.can_cover}</td>
+      <td><button type="button" class="remove-doctor-btn">Remove</button></td>
     `;
-    doctorListEl.appendChild(row);   
+    row.querySelector(".remove-doctor-btn").addEventListener("click", async () => {
+      await invoke("delete_doctor", { id: doctor.id });
+      await retriveDoctorData();
+    });
+    doctorListEl.appendChild(row);
   });
-} else {
-  const doctorListEl = document.querySelector("#doctor-table-body");
-  const row = document.createElement("tr");
-  row.innerHTML = `
-    <td colspan="5">No doctors found</td>
-  `;
-  doctorListEl.appendChild(row);
 }
+
+const retriveDoctorData = async () => {
+  try {
+    const doctors = await invoke("get_all_doctors");
+    renderDoctorTable(doctors);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+retriveDoctorData();
 
 window.addEventListener("DOMContentLoaded", () => {
   greetInputEl = document.querySelector("#doctor-name");
@@ -73,4 +91,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const message = add_doctor();
     greetMsgEl.textContent = message;
   });
+
+  retriveDoctorData();
 });

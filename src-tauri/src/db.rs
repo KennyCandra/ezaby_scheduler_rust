@@ -93,3 +93,10 @@ pub fn add_doctor(name: &str , shift: &str , gender: &str , can_cover: &str) -> 
     save_to_db(&data)?;
     Ok(())
 }
+
+pub fn delete_doctor(id: u32) -> Result<(), Box<dyn std::error::Error>> {
+    let mut data = db().map_err(|e| Box::new(std::io::Error::new(std::io::ErrorKind::Other, e)) as Box<dyn std::error::Error>)?;
+    data.doctors.retain(|doctor| doctor.id != id);
+    save_to_db(&data)?;
+    Ok(())
+}
