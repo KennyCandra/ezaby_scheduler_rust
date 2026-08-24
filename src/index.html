@@ -5,52 +5,91 @@
   <meta charset="UTF-8" />
   <link rel="stylesheet" href="styles.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tauri App</title>
+  <title>ezaby — Doctors</title>
   <script type="module" src="/main.js" defer></script>
 </head>
 
 <body>
-  <main class="container">
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        ezaby
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active" aria-current="page">Doctors</a>
+        <a href="shifts.html" class="nav-link">Shifts</a>
+        <a href="schedule.html" class="nav-link">Schedule</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+      </div>
+    </div>
+  </nav>
 
-    <form class="row" id="greet-form">
-      <input id="doctor-name" placeholder="Enter doctor name..." />
-      <select id="doctor-shift">
-        <option value="Morning">Morning</option>
-        <option value="Evening">Evening</option>
-        <option value="Night">Night</option>
-      </select>
-      <select id="doctor-gender">
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-      </select>
-      <select id="doctor-can-cover">
-        <option value="Morning">Morning</option>
-        <option value="Evening">Evening</option>
-        <option value="Night">Night</option>
-      </select>
-      <button type="submit">Greet</button>
-    </form>
-    <p id="greet-msg"></p>
+  <main class="page">
+    <header class="page-head">
+      <h1>Doctors</h1>
+      <p class="page-sub">Add doctors and keep track of who can cover which shift.</p>
+    </header>
 
+    <section class="panel">
+      <h2 id="add-doctor-heading">Add a doctor</h2>
+      <form class="form-grid" id="greet-form" aria-labelledby="add-doctor-heading">
+        <div class="field">
+          <label for="doctor-name">Name</label>
+          <input id="doctor-name" placeholder="e.g. Dr. Sara Ahmed" />
+        </div>
+        <div class="field">
+          <label for="doctor-shift">Shift</label>
+          <select id="doctor-shift">
+            <option value="Morning">Morning</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="doctor-gender">Gender</label>
+          <select id="doctor-gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="doctor-can-cover">Can also cover</label>
+          <select id="doctor-can-cover">
+            <option value="Morning">Morning</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="field field-submit">
+          <button type="submit">Add doctor</button>
+        </div>
+      </form>
+      <p id="greet-msg" role="status"></p>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Shift</th>
-          <th>Gender</th>
-          <th>Can Cover</th>
-        </tr>
-      </thead>
-      <tbody id="doctor-table-body">
-        <!-- Doctor rows will be added here -->
-         <tr>
-          <td id="doctor-name-cell"></td>
-          <td id="doctor-shift-cell"></td>
-          <td id="doctor-gender-cell"></td>
-          <td id="doctor-can-cover-cell"></td>
-         </tr>
-      </tbody>
+      <ul class="shift-key" aria-hidden="true">
+        <li><span class="dot dot-morning"></span>Morning</li>
+        <li><span class="dot dot-evening"></span>Evening</li>
+        <li><span class="dot dot-night"></span>Night</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Doctor roster</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Shift</th>
+            <th>Gender</th>
+            <th>Can Cover</th>
+          </tr>
+        </thead>
+        <tbody id="doctor-table-body">
+          <!-- Doctor rows will be added here -->
+        </tbody>
+      </table>
+    </section>
   </main>
 </body>
 
